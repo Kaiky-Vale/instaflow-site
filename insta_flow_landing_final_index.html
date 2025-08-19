@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InstaFlow — Conteúdos que posicionam e vendem</title>
+  <meta name="description" content="InstaFlow: conteúdos originais e direção criativa para qualquer negócio. Proposta rápida, execução ágil e zero complicação." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --brand: #26a4ea; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial; }
+  </style>
+  <script>
+    // Substitua pelos seus valores reais antes de publicar
+    const WEBHOOK_LEADS = 'https://hooks.make.com/SEU_WEBHOOK_LEADS';
+    const CHAT_ENDPOINT  = 'https://hooks.make.com/SEU_WEBHOOK_CHAT';
+    const WHATSAPP_LINK  = 'https://wa.me/55DDDNUMERO?text=Olá%20InstaFlow%2C%20enviei%20meu%20pedido%20pelo%20site.';
+  </script>
+</head>
+<body class="bg-white text-zinc-900">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#top" class="inline-flex items-center gap-3">
+        <span class="inline-grid place-items-center h-9 w-9 rounded-full bg-black text-white font-extrabold">IF</span>
+        <span class="font-semibold tracking-tight">InstaFlow</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-zinc-600">
+        <a href="#como" class="hover:text-zinc-900">Como funciona</a>
+        <a href="#planos" class="hover:text-zinc-900">Planos</a>
+        <a href="#faq" class="hover:text-zinc-900">Dúvidas</a>
+        <button id="btnContatoHeader" class="px-4 py-2 rounded-xl bg-black text-white hover:bg-zinc-800">Entrar em contato</button>
+      </nav>
+      <button id="btnContatoMobile" class="md:hidden px-3 py-2 rounded-lg bg-black text-white">Contato</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="bg-black text-white">
+    <div class="max-w-7xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+          Conteúdos originais que <span style="color:var(--brand)">posicionam</span> sua marca e geram vendas.
+        </h1>
+        <p class="mt-5 text-lg text-zinc-200">A InstaFlow cuida do que dá trabalho: estratégia, direção criativa e entrega. Você foca no negócio; nós cuidamos da sua presença.</p>
+        <ul class="mt-6 space-y-2 text-sm text-zinc-300">
+          <li class="flex gap-2"><span class="mt-1 h-2 w-2 rounded-full" style="background:var(--brand)"></span> Proposta objetiva em poucas horas úteis.</li>
+          <li class="flex gap-2"><span class="mt-1 h-2 w-2 rounded-full" style="background:var(--brand)"></span> Entrega ágil com revisão inclusa.</li>
+          <li class="flex gap-2"><span class="mt-1 h-2 w-2 rounded-full" style="background:var(--brand)"></span> Nada de pacotes genéricos — tudo nasce da sua necessidade.</li>
+        </ul>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button id="heroContato" class="px-5 py-3 rounded-xl bg-white text-black font-medium hover:bg-zinc-100">Entrar em contato</button>
+          <a href="#planos" class="px-5 py-3 rounded-xl border border-zinc-700 hover:border-zinc-500">Ver planos</a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
+          <div class="flex items-center gap-3">
+            <span class="inline-grid place-items-center h-10 w-10 rounded-xl bg-white text-black font-extrabold">IF</span>
+            <div>
+              <p class="font-semibold">InstaFlow</p>
+              <p class="text-xs text-zinc-400">Direção criativa sob medida</p>
+            </div>
+          </div>
+          <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+            <div class="p-4 rounded-xl bg-black/40 border border-zinc-800">
+              <p class="text-2xl font-extrabold">48–72h</p>
+              <p class="text-xs text-zinc-400">Entrega típica</p>
+            </div>
+            <div class="p-4 rounded-xl bg-black/40 border border-zinc-800">
+              <p class="text-2xl font-extrabold">1 rodada</p>
+              <p class="text-xs text-zinc-400">Ajustes inclusos</p>
+            </div>
+            <div class="p-4 rounded-xl bg-black/40 border border-zinc-800">
+              <p class="text-2xl font-extrabold">Multi-setor</p>
+              <p class="text-xs text-zinc-400">Qualquer negócio</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section id="como" class="bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold">Como funciona</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-zinc-200 bg-zinc-50">
+          <p class="font-semibold">1) Você conta o que precisa</p>
+          <p class="mt-2 text-sm text-zinc-700">Em 2–3 frases no formulário. Objetivo, canal e prazo.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-zinc-200 bg-zinc-50">
+          <p class="font-semibold">2) Proposta enxuta</p>
+          <p class="mt-2 text-sm text-zinc-700">Você recebe escopo, cronograma e valor — sem enrolação.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-zinc-200 bg-zinc-50">
+          <p class="font-semibold">3) Produção e ajuste</p>
+          <p class="mt-2 text-sm text-zinc-700">Criamos sob medida e incluímos uma rodada de ajustes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planos -->
+  <section id="planos" class="bg-zinc-50 border-y border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold">Planos que cabem no seu momento</h2>
+        <p class="mt-2 text-zinc-700">Escolha um plano mensal para consistência ou peça algo pontual sem compromisso.</p>
+      </div>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <!-- Individual -->
+        <div class="rounded-2xl border border-zinc-200 bg-white p-6 flex flex-col">
+          <p class="text-sm font-semibold" style="color:var(--brand)">Individual</p>
+          <p class="mt-1 text-3xl font-extrabold">R$ 79</p>
+          <p class="mt-1 text-sm text-zinc-700">Post sob demanda para quem precisa de algo pontual.</p>
+          <ul class="mt-4 text-sm text-zinc-700 space-y-2">
+            <li>• 1 post (arte + legenda)</li>
+            <li>• Ajuste fino incluso</li>
+            <li>• Entrega em até 72h</li>
+          </ul>
+          <button class="mt-6 px-4 py-2 rounded-xl bg-black text-white hover:bg-zinc-800" data-plan="Individual">Quero este</button>
+        </div>
+        <!-- Essencial -->
+        <div class="rounded-2xl border-2 border-zinc-900 bg-white p-6 shadow-sm flex flex-col">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-900/90 bg-zinc-100 px-2 py-1 rounded-full w-fit">Mais escolhido</div>
+          <p class="mt-2 text-sm font-semibold" style="color:var(--brand)">Essencial</p>
+          <p class="mt-1 text-3xl font-extrabold">R$ 499<span class="text-base font-semibold text-zinc-500">/mês</span></p>
+          <p class="mt-1 text-sm text-zinc-700">Consistência com estratégia enxuta.</p>
+          <ul class="mt-4 text-sm text-zinc-700 space-y-2">
+            <li>• 8 posts/mês (arte + legenda)</li>
+            <li>• 2 roteiros de vídeo curto</li>
+            <li>• Suporte por WhatsApp</li>
+          </ul>
+          <button class="mt-6 px-4 py-2 rounded-xl bg-black text-white hover:bg-zinc-800" data-plan="Essencial">Começar agora</button>
+        </div>
+        <!-- Profissional -->
+        <div class="rounded-2xl border border-zinc-200 bg-white p-6 flex flex-col">
+          <p class="text-sm font-semibold" style="color:var(--brand)">Profissional</p>
+          <p class="mt-1 text-3xl font-extrabold">R$ 899<span class="text-base font-semibold text-zinc-500">/mês</span></p>
+          <p class="mt-1 text-sm text-zinc-700">Volume e presença para crescer.</p>
+          <ul class="mt-4 text-sm text-zinc-700 space-y-2">
+            <li>• 15 posts/mês (arte + legenda)</li>
+            <li>• 4 roteiros de vídeo curto</li>
+            <li>• Relatório mensal + suporte dedicado</li>
+          </ul>
+          <button class="mt-6 px-4 py-2 rounded-xl bg-black text-white hover:bg-zinc-800" data-plan="Profissional">Quero crescer</button>
+        </div>
+      </div>
+      <p class="mt-6 text-sm text-center text-zinc-600">Precisa de algo diferente? <a href="#" id="openContatoCustom" class="underline">Fale com a gente</a> e montamos sob medida.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-16">
+      <h2 class="text-2xl md:text-3xl font-bold">Dúvidas frequentes</h2>
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        <details class="rounded-2xl border border-zinc-200 p-6 bg-zinc-50">
+          <summary class="font-semibold cursor-pointer">Posso contratar só 1 post?</summary>
+          <p class="mt-3 text-sm text-zinc-700">Sim. O plano Individual (R$ 79) resolve demandas pontuais com rapidez.</p>
+        </details>
+        <details class="rounded-2xl border border-zinc-200 p-6 bg-zinc-50">
+          <summary class="font-semibold cursor-pointer">Vocês atendem qualquer segmento?</summary>
+          <p class="mt-3 text-sm text-zinc-700">Sim. Trabalhamos com negócios locais e empresas de diversos setores.</p>
+        </details>
+        <details class="rounded-2xl border border-zinc-200 p-6 bg-zinc-50">
+          <summary class="font-semibold cursor-pointer">Como funciona a revisão?</summary>
+          <p class="mt-3 text-sm text-zinc-700">Incluímos uma rodada de ajustes para deixar tudo redondo antes da entrega final.</p>
+        </details>
+        <details class="rounded-2xl border border-zinc-200 p-6 bg-zinc-50">
+          <summary class="font-semibold cursor-pointer">Preciso fechar um plano mensal?</summary>
+          <p class="mt-3 text-sm text-zinc-700">Não. Você pode começar com um serviço pontual e migrar quando fizer sentido.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-zinc-300">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-6">
+      <div>
+        <div class="inline-flex items-center gap-2">
+          <span class="inline-grid place-items-center h-8 w-8 rounded-xl bg-white text-black font-extrabold">IF</span>
+          <span class="font-semibold">InstaFlow</span>
+        </div>
+        <p class="mt-3 text-sm text-zinc-400">Conteúdos sob medida, sem complicação.</p>
+      </div>
+      <div class="md:text-right text-sm">
+        <a href="/politica_privacidade.html" class="underline">Política de Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Contato -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="absolute inset-0 bg-black/50" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-2xl mx-auto mt-10 md:mt-24 px-4">
+      <div class="bg-white rounded-2xl shadow-xl border border-zinc-200">
+        <div class="p-6 md:p-8">
+          <div class="flex items-start justify-between gap-6">
+            <h2 id="contactTitle" class="text-xl md:text-2xl font-semibold">Conte sobre sua empresa</h2>
+            <button id="closeContact" class="text-zinc-500 hover:text-zinc-800" aria-label="Fechar">✕</button>
+          </div>
+          <form id="leadForm" class="mt-6 space-y-5" novalidate>
+            <div>
+              <label for="mensagem" class="block text-sm font-medium">O que você precisa agora? <span class="text-rose-500">*</span></label>
+              <textarea id="mensagem" name="mensagem" required minlength="10" rows="4" placeholder="Ex.: 8 posts para 30 dias; 2 roteiros de vídeos curtos; visual limpo, cores azul/preto/branco…" class="w-full rounded-xl border border-zinc-300 px-4 py-3 outline-none focus:border-black"></textarea>
+              <p class="mt-1 text-xs text-zinc-500">Quanto mais contexto, melhor o direcionamento.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div>
+                <label for="nome" class="block text-sm font-medium">Nome <span class="text-rose-500">*</span></label>
+                <input id="nome" name="nome" required type="text" class="w-full rounded-xl border border-zinc-300 px-4 py-3 focus:border-black" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium">E-mail <span class="text-rose-500">*</span></label>
+                <input id="email" name="email" required type="email" class="w-full rounded-xl border border-zinc-300 px-4 py-3 focus:border-black" />
+              </div>
+              <div>
+                <label for="whats" class="block text-sm font-medium">WhatsApp</label>
+                <input id="whats" name="whats" type="tel" placeholder="(xx) xxxxx-xxxx" class="w-full rounded-xl border border-zinc-300 px-4 py-3 focus:border-black" />
+              </div>
+            </div>
+            <!-- Honeypot anti-spam -->
+            <input type="text" id="website" name="website" class="hidden" tabindex="-1" autocomplete="off" />
+            <label class="flex items-start gap-3 text-sm"><input id="lgpd" name="lgpd" type="checkbox" required class="mt-1 accent-black"> Li e aceito a <a href="/politica_privacidade.html" class="underline">Política de Privacidade</a>.</label>
+            <div class="flex items-center gap-3">
+              <button id="submitLead" type="submit" class="px-5 py-3 rounded-xl bg-black text-white hover:bg-zinc-800 disabled:opacity-50">Enviar</button>
+              <span id="leadStatus" class="text-sm text-zinc-600"></span>
+            </div>
+          </form>
+          <div id="leadSuccess" class="hidden mt-6 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-emerald-800">
+            <p class="font-medium">Recebemos seu pedido!</p>
+            <p class="text-sm mt-1">Você receberá nossa proposta em breve. Se preferir falar agora pelo WhatsApp, <a class="underline" href="#" id="waLead" target="_blank" rel="noopener">clique aqui</a>.</p>
+          </div>
+          <div id="leadError" class="hidden mt-6 rounded-xl border border-rose-300 bg-rose-50 p-4 text-rose-800">
+            <p class="font-medium">Não foi possível enviar agora.</p>
+            <p class="text-sm mt-1">Tente novamente em instantes ou escreva para <a class="underline" href="mailto:contato@instaflow.site">contato@instaflow.site</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Widget (não menciona IA) -->
+  <button id="chatOpen" class="fixed bottom-5 right-5 z-40 rounded-full h-14 w-14 bg-black text-white shadow-lg hover:bg-zinc-800" aria-label="Abrir chat">💬</button>
+  <div id="chatModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+    <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-md ml-auto mr-5 mt-5 mb-5">
+      <div class="bg-white rounded-2xl shadow-xl border border-zinc-200 flex flex-col h-[70vh]">
+        <div class="p-4 border-b border-zinc-200 flex items-center justify-between">
+          <h3 id="chatTitle" class="font-semibold">Assistente InstaFlow</h3>
+          <button id="chatClose" class="text-zinc-500 hover:text-zinc-800" aria-label="Fechar">✕</button>
+        </div>
+        <div id="chatLog" class="flex-1 overflow-auto p-4 space-y-3 text-sm">
+          <div class="text-zinc-600">Olá! Posso ajudar com dúvidas sobre planos, prazos e como começamos. 🙂</div>
+        </div>
+        <form id="chatForm" class="p-3 border-t border-zinc-200 flex items-center gap-2">
+          <input id="chatInput" class="flex-1 rounded-xl border border-zinc-300 px-3 py-2 outline-none focus:border-black" placeholder="Digite sua pergunta..." autocomplete="off" />
+          <button class="px-3 py-2 rounded-xl bg-black text-white hover:bg-zinc-800" type="submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    // Contato modal
+    const openContato = () => { $('#contactModal').classList.remove('hidden'); };
+    const closeContato = () => { $('#contactModal').classList.add('hidden'); };
+    $('#btnContatoHeader').addEventListener('click', openContato);
+    $('#btnContatoMobile').addEventListener('click', openContato);
+    $('#heroContato').addEventListener('click', openContato);
+    $('#openContatoCustom').addEventListener('click', (e)=>{ e.preventDefault(); openContato(); });
+    $('#closeContact').addEventListener('click', closeContato);
+    $('#contactModal').addEventListener('click', (e)=>{ if(e.target.id==='contactModal'){ closeContato(); } });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeContato(); closeChat(); } });
+
+    // Envio do formulário
+    const form = $('#leadForm');
+    const leadStatus = $('#leadStatus');
+    const leadSuccess = $('#leadSuccess');
+    const leadError = $('#leadError');
+    const waLead = $('#waLead');
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      leadStatus.textContent = 'Enviando…';
+      leadSuccess.classList.add('hidden');
+      leadError.classList.add('hidden');
+      if ($('#website').value) { leadStatus.textContent=''; return; } // honeypot
+
+      const payload = {
+        type: 'lead', source: 'instaflow-landing',
+        mensagem: form.mensagem.value.trim(),
+        nome: form.nome.value.trim(), email: form.email.value.trim(),
+        whats: form.whats.value.trim(), lgpd: !!form.lgpd.checked,
+        meta: { href: location.href, ua: navigator.userAgent, ts: new Date().toISOString() }
+      };
+
+      try {
+        const res = await fetch(WEBHOOK_LEADS, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+        if(!res.ok) throw new Error('HTTP '+res.status);
+        form.reset();
+        leadStatus.textContent='';
+        leadSuccess.classList.remove('hidden');
+        waLead.href = WHATSAPP_LINK;
+      } catch(err) {
+        leadStatus.textContent='';
+        leadError.classList.remove('hidden');
+        console.error(err);
+      }
+    });
+
+    // Chat widget (fallback local + endpoint externo opcional)
+    const chatOpen = $('#chatOpen');
+    const chatModal = $('#chatModal');
+    const chatCloseBtn = $('#chatClose');
+    const chatLog = $('#chatLog');
+    const chatForm = $('#chatForm');
+    const chatInput = $('#chatInput');
+
+    const openChat = () => { chatModal.classList.remove('hidden'); chatInput.focus(); };
+    const closeChat = () => { chatModal.classList.add('hidden'); };
+    chatOpen.addEventListener('click', openChat);
+    chatCloseBtn.addEventListener('click', closeChat);
+    chatModal.addEventListener('click', (e)=>{ if(e.target.id==='chatModal'){ closeChat(); } });
+
+    function pushMsg(text, role='user') {
+      const bubble = document.createElement('div');
+      bubble.className = role==='user' ? 'ml-auto max-w-[80%] rounded-2xl bg-black text-white px-3 py-2' : 'mr-auto max-w-[85%] rounded-2xl bg-zinc-100 text-zinc-900 px-3 py-2';
+      bubble.textContent = text;
+      chatLog.appendChild(bubble);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    const FAQ = [
+      {k:['preço','planos','quanto','valor'], v:'Planos: Individual (R$ 79), Essencial (R$ 499/mês) e Profissional (R$ 899/mês). Conte sua necessidade que sugerimos o melhor.'},
+      {k:['prazo','entrega','tempo'], v:'Enviamos proposta em poucas horas úteis. Entregas típicas em 48–72h dependendo do escopo.'},
+      {k:['como','funciona','processo'], v:'Você descreve o que precisa; enviamos escopo e cronograma; produzimos e ajustamos antes da entrega final.'},
+      {k:['contato','whatsapp','falar'], v:'Use o formulário (botão “Entrar em contato”) ou WhatsApp após o envio.'}
+    ];
+
+    async function askAssistant(q) {
+      const ql = q.toLowerCase();
+      for (const f of FAQ) { if (f.k.some(k => ql.includes(k))) return f.v; }
+      try { // endpoint externo (Make/Zapier) — opcional
+        const res = await fetch(CHAT_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ q, source:'instaflow-chat', ts: Date.now() }) });
+        if(!res.ok) throw new Error('HTTP '+res.status);
+        const data = await res.json();
+        return data.a || 'Obrigado! Para avançar rápido, me diga objetivo, canal e prazo — ou envie pelo formulário.';
+      } catch(err) {
+        console.error(err);
+        return 'Para te orientar melhor, me diga objetivo, canal e prazo. Se preferir, envie pelo formulário — respondemos com proposta em poucas horas.';
+      }
+    }
+
+    chatForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if(!text) return;
+      pushMsg(text, 'user');
+      chatInput.value='';
+      const thinking = document.createElement('div');
+      thinking.className = 'mr-auto max-w-[85%] rounded-2xl bg-zinc-100 text-zinc-600 px-3 py-2 italic';
+      thinking.textContent = 'Digitando…';
+      chatLog.appendChild(thinking); chatLog.scrollTop = chatLog.scrollHeight;
+      const a = await askAssistant(text);
+      thinking.remove();
+      pushMsg(a, 'bot');
+    });
+  </script>
+</body>
+</html>
